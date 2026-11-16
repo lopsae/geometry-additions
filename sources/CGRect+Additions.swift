@@ -16,37 +16,31 @@ extension CGRect {
     /// Point at the center of `self`.
     @inlinable nonisolated
     public var centerPoint: CGPoint {
-        size.toPoint
-            .multiplying(by: 0.5)
-            .adding(point: origin)
+        .init(x: midX, y: midY)
     }
 
     // Point at the center of the top edge.
     @inlinable nonisolated
     public var topCenterPoint: CGPoint {
-        .init(x: minX, y: minY)
-        .adding(x: width/2)
+        .init(x: midX, y: minY)
     }
 
     // Point at the center of the leading edge.
     @inlinable nonisolated
     public var leadingCenterPoint: CGPoint {
-        .init(x: minX, y: minY)
-        .adding(y: height/2)
+        .init(x: minX, y: midY)
     }
 
     // Point at the center of the bottom edge.
     @inlinable nonisolated
     public var bottomCenterPoint: CGPoint {
-        .init(x: minX, y: maxY)
-        .adding(x: width/2)
+        .init(x: midX, y: maxY)
     }
 
     // Point at the center of the trailing edge.
     @inlinable nonisolated
     public var trailingCenterPoint: CGPoint {
-        .init(x: maxX, y: minY)
-        .adding(y: height/2)
+        .init(x: maxX, y: midY)
     }
 
     // Point at the center of the given edge.
@@ -102,7 +96,7 @@ extension CGRect {
     /// The resulting rectangle cuts `self` in half horizontally, and always has a `height` of zero.
     @inlinable nonisolated
     public var horizontalBisector: CGRect {
-        self.setting(y: minY + height/2, height: .zero)
+        self.setting(y: midY, height: .zero)
     }
 
 
@@ -111,7 +105,7 @@ extension CGRect {
     /// The resulting rectangle cuts `self` in half vertically, and always has a `width` of zero.
     @inlinable nonisolated
     public var verticalBisector: CGRect {
-        self.setting(x: minX + width/2, width: .zero)
+        self.setting(x: midX, width: .zero)
     }
 
 }

@@ -16,7 +16,7 @@ struct CGRectAdditionsTests {
 
     @Test func centerPoints() {
         let rect: CGRect = .init(origin: [5, 7], size: [200, 100])
-        #expect(rect.centerPoint         == [105, 57])
+        #expect(rect.centerPoint == [105, 57])
 
         let zeroSizeRect: CGRect = .init(origin: [5, 7], size: .zero)
         #expect(zeroSizeRect.centerPoint == [5, 7])
@@ -69,8 +69,15 @@ struct CGRectAdditionsTests {
     @Test func bisectors() {
         let rect: CGRect = .init(origin: [6, 8], size: [200, 100])
 
-        #expect(rect.horizontalBisector == .init(origin: [6, 58], size: [200, 0]))
+        #expect(rect.horizontalBisector == .init(origin: [6, 58], size:  [200, 0]))
         #expect(rect.verticalBisector   == .init(origin: [106, 8], size: [0, 100]))
+
+        let zeroSizeRect: CGRect = .init(origin: [5, 7], size: .zero)
+        #expect(zeroSizeRect.horizontalBisector == .init(origin: [5, 7], size: .zero))
+        #expect(zeroSizeRect.verticalBisector   == .init(origin: [5, 7], size: .zero))
+
+        #expect(CGRect.zero.horizontalBisector == .zero)
+        #expect(CGRect.zero.verticalBisector   == .zero)
     }
 
 
