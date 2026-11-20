@@ -8,6 +8,8 @@ v0.6.3 - More Additions
 + Added `CGPoint/adding(_:orthogonal:towards:)` function.
 + Added `CGSize/length(along:)` function.
 + Added `CGRect/edgeCenterPoint(on:)` function.
++ Added `EdgeInset.init(arrayLiteral:)`, `zero`, and `negative`.
++ Renamed `EdgeInset/subscript(horizontal:)` and `subscript(vertical:)` from overloaded `subscript(edge:)`.
 
 
 v0.6.2 - More Additions
