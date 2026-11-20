@@ -123,6 +123,11 @@ extension EdgeInsets {
 
 
 
+// MARK: - Edges
+
+
+extension EdgeInsets {
+
     public subscript(edge edge: Edge) -> CGFloat {
         switch edge {
         case .top:      top
@@ -132,19 +137,17 @@ extension EdgeInsets {
         }
     }
 
-
-    public subscript(edge edge: VerticalEdge) -> CGFloat {
-        switch edge {
-        case .top:    top
-        case .bottom: bottom
-        }
-    }
-
-
-    subscript(edge edge: HorizontalEdge) -> CGFloat {
+    public subscript(horizontal edge: HorizontalEdge) -> CGFloat {
         switch edge {
         case .leading:  leading
         case .trailing: trailing
+        }
+    }
+
+    public subscript(vertical edge: VerticalEdge) -> CGFloat {
+        switch edge {
+        case .top:    top
+        case .bottom: bottom
         }
     }
 
