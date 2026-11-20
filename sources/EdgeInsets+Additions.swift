@@ -104,6 +104,24 @@ extension EdgeInsets {
             trailing: .zero)
     }
 
+}
+
+
+// MARK: - Properties
+
+
+extension EdgeInsets {
+
+    public var negative: Self {
+        .init(
+            top:    -top,    leading:  -leading,
+            bottom: -bottom, trailing: -trailing
+        )
+    }
+
+}
+
+
 
     public subscript(edge edge: Edge) -> CGFloat {
         switch edge {
