@@ -7,8 +7,51 @@
 public import SwiftUI
 
 
-extension EdgeInsets {
+// MARK: - ArrayLiteral
 
+
+extension EdgeInsets: @retroactive ExpressibleByArrayLiteral {
+
+    /// Creates an instance from a two or four element array literal.
+    ///
+    /// For a two-element array, the first element is used for the _horizontal_ edges, and the
+    /// second for the _vertical_.
+    ///
+    /// For a four-element array, the elements are used in order for the `top`, `leading`, `bottom`,
+    /// and `trailing` edges.
+    ///
+    /// - Parameter elements: A two or four element array literal containing the edge insets values.
+    ///
+    /// - Note:
+    /// The array literal **must** contain two or four elements; otherwise the call will trigger a
+    /// precondition failure.
+    public init(arrayLiteral elements: CGFloat...) {
+        if elements.count == 2 {
+            self.init(
+                horizontal: elements[0],
+                vertical:   elements[1]
+            )
+            return
+        }
+        if elements.count == 4 {
+            self.init(
+                top:      elements[0],
+                leading:  elements[1],
+                bottom:   elements[2],
+                trailing: elements[3]
+            )
+            return
+        }
+        preconditionFailure("EdgeInsets expressed as an array literal must have exactly 2 or 4 elements: \(elements)")
+    }
+
+}
+
+
+// MARK: - Initializers
+
+
+extension EdgeInsets {
 
     @inlinable
     public init(all value: CGFloat) {
