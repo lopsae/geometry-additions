@@ -68,6 +68,16 @@ extension EdgeInsets {
             trailing: horizontal)
     }
 
+}
+
+
+// MARK: - Static Accessors
+
+
+extension EdgeInsets {
+
+    public static let zero: Self = .all(.zero)
+
 
     @inlinable
     public static func all(_ value: CGFloat) -> Self {
