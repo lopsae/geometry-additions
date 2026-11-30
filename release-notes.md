@@ -4,10 +4,11 @@ Release Notes
 v0.6.3 - More Additions
 -----------------------
 + Added `CGPoint/init(on:Axis)` and `init(both:)`. 
-+ Added `CGPoint/setting` function.
-+ Added `CGPoint/adding(_:orthogonal:along:)` function.
-+ Added `CGPoint/adding(_:orthogonal:towards:)` function.
-+ Added `CGPoint/rounded(_:)` function.
++ Added `CGPoint` functions:
+    + `setting`.
+    + `adding(_:orthogonal:along:)`.
+    + `adding(_:orthogonal:towards:)`.
+    + `rounded(_:)`.
 + Added `CGSize/length(along:)` function.
 + Added `CGRect/edgeCenterPoint(on:)` function.
 + Added `EdgeInset.init(arrayLiteral:)`, `zero`, and `negative`.
