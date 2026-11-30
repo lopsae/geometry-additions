@@ -19,31 +19,31 @@ extension CGRect {
         .init(x: midX, y: midY)
     }
 
-    // Point at the center of the top edge.
+    /// Point at the center of the top edge.
     @inlinable nonisolated
     public var topCenterPoint: CGPoint {
         .init(x: midX, y: minY)
     }
 
-    // Point at the center of the leading edge.
+    /// Point at the center of the leading edge.
     @inlinable nonisolated
     public var leadingCenterPoint: CGPoint {
         .init(x: minX, y: midY)
     }
 
-    // Point at the center of the bottom edge.
+    /// Point at the center of the bottom edge.
     @inlinable nonisolated
     public var bottomCenterPoint: CGPoint {
         .init(x: midX, y: maxY)
     }
 
-    // Point at the center of the trailing edge.
+    /// Point at the center of the trailing edge.
     @inlinable nonisolated
     public var trailingCenterPoint: CGPoint {
         .init(x: maxX, y: midY)
     }
 
-    // Point at the center of the given edge.
+    /// Point at the center of the given edge.
     @inlinable nonisolated
     public func edgeCenterPoint(on edge: Edge) -> CGPoint {
         switch edge {
