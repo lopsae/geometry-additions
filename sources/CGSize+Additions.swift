@@ -188,6 +188,23 @@ extension CGSize {
     }
 
 
+    /// Maps each component through the given closure.
+    ///
+    /// - Parameter transform: A mapping closure that receives each component and returns its new
+    ///     value.
+    /// - Returns: `self` with both components transformed by the given closure.
+    @inlinable nonisolated
+    public func mappingComponents<E>(
+        _ transform: (CGFloat) throws(E) -> CGFloat
+    )  throws(E) -> Self
+    where E: Error {
+        .init(
+            width: try transform(width),
+            height: try transform(height)
+        )
+    }
+
+
     /// Size that contains both `self` and the given size.
     ///
     /// The returned size uses the largest of each component from both sizes.
@@ -224,10 +241,10 @@ extension CGSize {
     }
 
 
-    /// Rounds both components to an integer using the given rule.
+    /// Rounds both components to an integer value using the specified rounding rule.
     ///
-    /// - Parameter rule: The rounding rule to apply to both components.
-    /// - Returns: `self` with both components rounded to an integer value by the given rule.
+    /// - Parameter rule: The rounding rule to use.
+    /// - Returns: `self` with both components rounded to an integer value using `rule`.
     @inlinable nonisolated
     public func rounded(_ rule: FloatingPointRoundingRule) -> Self {
         .init(

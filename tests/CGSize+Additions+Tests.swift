@@ -93,6 +93,18 @@ struct CGSizeAdditionsTests {
         #expect(size.subtracting(size: [5, 7]) == .zero)
     }
 
+    @Test func mappingComponents() {
+        let size: CGSize = [5, 7]
+
+        #expect(size.mappingComponents { $0 * 2 } == [10, 14])
+
+        #expect(throws: TestingError.anError) {
+            try size.mappingComponents { _ in
+                throw TestingError.anError
+            }
+        }
+    }
+
     @Test func enveloping() {
         let size: CGSize = [5, 7]
 
