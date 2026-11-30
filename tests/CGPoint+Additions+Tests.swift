@@ -20,6 +20,12 @@ struct CGPointAdditionsTests {
     }
 
 
+    @Test func initBoth() {
+        #expect(CGPoint(both: 5) == [5, 5])
+        #expect(CGPoint(both: 7) == [7, 7])
+    }
+
+
     @Test func initOnAxis() {
         let hPoint: CGPoint = .init(on: .horizontal, along: 5, across: 7)
         #expect(hPoint == [5, 7])

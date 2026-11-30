@@ -40,6 +40,15 @@ extension CGPoint: @retroactive ExpressibleByArrayLiteral {
 
 extension CGPoint {
 
+    /// Cretes a point both components set to the same value.
+    ///
+    /// - Parameter value: The value for both _x_ and _y_.s
+    @inlinable nonisolated
+    public init(both value: CGFloat) {
+        self.init(x: value, y: value)
+    }
+
+
     /// Creates a point with components along and across a given axis.
     ///
     /// - Parameters:
