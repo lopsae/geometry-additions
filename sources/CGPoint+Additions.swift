@@ -204,6 +204,16 @@ extension CGPoint {
     }
 
 
+    /// Rounds both components to an integer value using the specified rounding rule.
+    ///
+    /// - Parameter rule: The rounding rule to use; defaults to `toNearestOrAwayFromZero`.
+    /// - Returns: `self` with both components rounded using `rule`.
+    @inlinable nonisolated
+    public func rounded(_ rule: FloatingPointRoundingRule = .toNearestOrAwayFromZero) -> Self {
+        .init(x: x.rounded(rule), y: y.rounded(rule))
+    }
+
+
     /// Produces the Hadamard product with the given point.
     ///
     /// The Hadamard product (or element-wise product) produces a point where each component is

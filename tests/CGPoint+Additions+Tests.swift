@@ -116,6 +116,17 @@ struct CGPointAdditionsTests {
     }
 
 
+    @Test func rounded() {
+        let point: CGPoint = [5.5, 8.5]
+
+        #expect(point.rounded()                         == [6, 9])
+        #expect(point.rounded(.toNearestOrAwayFromZero) == [6, 9])
+        #expect(point.rounded(.toNearestOrEven)         == [6, 8])
+        #expect(point.rounded(.down)                    == [5, 8])
+        #expect(point.rounded(.up)                      == [6, 9])
+    }
+
+
     @Test func hadamardByPoint() {
         let point: CGPoint = [5, 7]
 
