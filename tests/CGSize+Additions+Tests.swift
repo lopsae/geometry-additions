@@ -28,6 +28,12 @@ struct CGSizeAdditionsTests {
     }
 
 
+    @Test func axisInitializer() {
+        #expect(CGSize(on: .horizontal, along: 5, across: 7) == [5, 7])
+        #expect(CGSize(on: .vertical,   along: 5, across: 7) == [7, 5])
+    }
+
+
     @Test func lengthAlong() {
         let size: CGSize = [5, 7]
 

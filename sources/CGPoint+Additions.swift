@@ -51,6 +51,9 @@ extension CGPoint {
 
     /// Creates a point with components along and across a given axis.
     ///
+    /// For the `horizontal` axis `along` is setup as the _x_ component; for the `vertical` axis,
+    /// `along` is setup as the _y_ component.
+    ///
     /// - Parameters:
     ///   - axis: The axis along which the components are interpreted.
     ///   - along: The component along `axis`.

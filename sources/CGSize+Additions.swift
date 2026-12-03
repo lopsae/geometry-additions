@@ -47,6 +47,24 @@ extension CGSize {
     }
 
 
+    /// Creates a size with components along and across a given axis.
+    ///
+    /// For the `horizontal` axis `along` is setup as the _width_; for the `vertical` axis, `along`
+    /// is setup as the _height_.
+    ///
+    /// - Parameters:
+    ///   - axis: The axis along which the components are interpreted.
+    ///   - along: The component along `axis`.
+    ///   - across: The component across `axis`.
+    @inlinable nonisolated
+    public init(on axis: Axis, along: CGFloat, across: CGFloat) {
+        switch axis {
+        case .horizontal: self.init(width: along,  height: across)
+        case .vertical:   self.init(width: across, height: along)
+        }
+    }
+
+
     /// Creates a square size with the given length.
     ///
     /// - Parameter length: The length for both _width_ and _height_.
