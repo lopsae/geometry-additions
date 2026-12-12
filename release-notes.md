@@ -3,24 +3,27 @@ Release Notes
 
 v0.6.3 - More Additions
 -----------------------
-+ Added `CGPoint/init(on:Axis)` and `init(both:)`. 
++ Added `CGPoint.init(on:along:across:)` and `init(both:)`.
 + Added `CGPoint` functions:
-    + `setting`.
+    + `setting(x:y:)`.
     + `adding(_:orthogonal:along:)`.
     + `adding(_:orthogonal:towards:)`.
     + `rounded(_:)`.
-+ Added `CGSize/length(along:)` function.
++ Added `CGSize.init(on:along:across:)`
++ Added `CGSize` functions:
+    + `length(along:)`.
+    + `mappingComponents(_:)`.
 + Added `CGRect/edgeCenterPoint(on:)` function.
-+ Added `EdgeInset.init(arrayLiteral:)`, `zero`, and `negative`.
-+ Renamed `EdgeInset/subscript(horizontal:)` and `subscript(vertical:)` from overloaded `subscript(edge:)`.
++ Added `EdgeInsets.init(arrayLiteral:)`, `zero`, and `negative`.
++ Renamed the `HorizontalEdge`/`VerticalEdge` overloads of `EdgeInsets/subscript(edge:)` into `subscript(horizontal:)` and `subscript(vertical:)`.
 
 
 v0.6.2 - More Additions
 -----------------------
 + Renamed `CGPoint/offset` functions to `adding`.
 + Renamed `CGRect/offset` function to `offsetting`.
-+ Added `CGPoint/add` function.
-+ Added `CGRect/topCenterPoint`, `leadingCenterPoint`, `bottomCenterPoint`, and `trailingCenterPoint` properties. 
++ Added `CGPoint/add(point:)` function.
++ Added `CGRect/topCenterPoint`, `leadingCenterPoint`, `bottomCenterPoint`, and `trailingCenterPoint` properties.
 + Added `CGRect/horizontalBisector` and `verticalBisector` properties.
 + Added `CGRect/envelop` and `enveloping` functions.
 
