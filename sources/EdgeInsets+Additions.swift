@@ -12,7 +12,7 @@ public import SwiftUI
 
 extension EdgeInsets: @retroactive ExpressibleByArrayLiteral {
 
-    /// Creates an instance from a two or four element array literal.
+    /// Creates an instance from a two- or four-element array literal.
     ///
     /// For a two-element array, the first element is used for the _horizontal_ edges, and the
     /// second for the _vertical_.
@@ -20,7 +20,7 @@ extension EdgeInsets: @retroactive ExpressibleByArrayLiteral {
     /// For a four-element array, the elements are used in order for the `top`, `leading`, `bottom`,
     /// and `trailing` edges.
     ///
-    /// - Parameter elements: A two or four element array literal containing the edge insets values.
+    /// - Parameter elements: A two- or four-element array literal containing the edge inset values.
     ///
     /// - Note:
     /// The array literal **must** contain two or four elements; otherwise the call will trigger a

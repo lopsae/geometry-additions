@@ -49,8 +49,8 @@ extension CGSize {
 
     /// Creates a size with components along and across a given axis.
     ///
-    /// For the `horizontal` axis `along` is setup as the _width_; for the `vertical` axis, `along`
-    /// is setup as the _height_.
+    /// For the `horizontal` axis, `along` is set up as the _width_; for the `vertical` axis,
+    /// `along` is set up as the _height_.
     ///
     /// - Parameters:
     ///   - axis: The axis along which the components are interpreted.
@@ -331,7 +331,7 @@ extension CGSize {
 
     /// Scales to fill the given size, while keeping the original aspect ratio.
     ///
-    /// The resulting size will have at least one component match with the given size, while the
+    /// The resulting size will have at least one component match the given size, while the
     /// other will be larger.
     ///
     /// If any of the components has a zero value, the resulting size will retain a zero value for
