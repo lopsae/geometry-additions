@@ -17,3 +17,6 @@ The package adds several modifier functions that can be used for [method chainin
 + ``CoreFoundation/CGPoint``
 + ``CoreFoundation/CGSize``
 + ``CoreFoundation/CGRect``
+
+### SwiftUICore Types
++ ``SwiftUICore/EdgeInsets``
