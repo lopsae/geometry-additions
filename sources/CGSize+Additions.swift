@@ -85,7 +85,8 @@ extension CGSize {
     /// The length of the size along the given axis.
     ///
     /// - Parameter axis: The axis of the component to return.
-    /// - Returns: _width_ when the `horizontal` axis is provided, and _height_ for the `vertical` axis.
+    /// - Returns: _width_ when the `horizontal` axis is provided, and _height_ for the `vertical`
+    ///     axis.
     @inlinable nonisolated
     public func length(along axis: Axis) -> CGFloat {
         switch axis {
@@ -126,7 +127,8 @@ extension CGSize {
 
     /// Sets the component along an axis to the given length.
     ///
-    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical` axis.
+    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical`
+    /// axis.
     ///
     /// - Parameters:
     ///   - length: The length for the component along the given axis.
@@ -161,11 +163,11 @@ extension CGSize {
     }
 
 
-    /// Adds the given size.
+    /// Adds the components of the given size.
     ///
     /// Adds to each component the corresponding component of `other`.
     ///
-    /// - Parameter other: The size to add.
+    /// - Parameter other: A size whose components are added to `self`.
     /// - Returns: `self` with the given size added.
     @inlinable nonisolated
     public func adding(size other: CGSize) -> Self {
@@ -287,7 +289,8 @@ extension CGSize {
 
     /// Multiplies the component along an axis by the given multiplier.
     ///
-    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical` axis.
+    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical`
+    /// axis.
     ///
     /// - Parameters:
     ///   - multiplier: The value to multiply a component by.

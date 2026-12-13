@@ -44,6 +44,8 @@ extension CGRect {
     }
 
     /// Point at the center of the given edge.
+    ///
+    /// - Parameter edge: The edge whose center is returned.
     @inlinable nonisolated
     public func edgeCenterPoint(on edge: Edge) -> CGPoint {
         switch edge {

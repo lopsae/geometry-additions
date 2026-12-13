@@ -110,7 +110,9 @@ extension CGPoint {
     }
 
 
-    /// Adds the components of the given `CGPoint`.
+    /// Adds the components of the given point.
+    ///
+    /// Adds to each component the corresponding component of `other`.
     ///
     /// - Parameter other: A point whose components are added to `self`.
     /// - Returns: `self` offset by the given point.
@@ -161,14 +163,14 @@ extension CGPoint {
 
     /// Adds to the components towards a given edge.
     ///
-    /// The given value is added or subtracted to a component based on the direction of `edge`:
+    /// The given value is added to or subtracted from a component based on the direction of `edge`:
     /// E.g., adding towards the `trailing` edge adds to _x_, while adding towards the `leading`
-    /// edge subtracts.
+    /// edge subtracts from _x_.
     ///
-    /// The `orthogonal` value is likewise added or subtracted to the orthogonal component towards
-    /// the next edge rotated towards trailing: top → trailing → bottom → leading → top. E.g., when
-    /// `edge` is `trailing`, the rotated edge is `bottom`, and the `orthogonal` value is added to
-    /// _y_.
+    /// The `orthogonal` value is likewise added to or subtracted from the orthogonal component
+    /// towards the next edge rotated towards trailing: top → trailing → bottom → leading → top.
+    /// E.g., when `edge` is `trailing`, the rotated edge is `bottom`, and the `orthogonal` value is
+    ///  added to _y_.
     ///
     /// - Parameters:
     ///   - value: The value to add or subtract to the component aligned with `edge`.
