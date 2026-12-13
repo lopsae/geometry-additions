@@ -3,6 +3,12 @@ Release Notes
 
 v0.6.3 - More Additions
 -----------------------
+In development.
+
+
+v0.6.3 - More Additions
+-----------------------
+Released 2026 December 12th.
 + Added `CGPoint.init(on:along:across:)` and `init(both:)`.
 + Added `CGPoint` functions:
     + `setting(x:y:)`.
