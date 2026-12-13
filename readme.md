@@ -1,9 +1,9 @@
 Geometry Additions
 ==================
 
-Additions to `CGPoint`, `CGSize`, `CGRect` and other geometry-related types.
+Additions to `CGPoint`, `CGSize`, `CGRect`, and other geometry-related types.
 
-This package includes extensions to perform mutating and method-chaining operations with `CGPoint`, 
+This package includes extensions to perform mutating and method-chaining operations with `CGPoint`,
 `CGSize`, `CGRect`, and related types.
 
 
