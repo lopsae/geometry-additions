@@ -19,6 +19,33 @@ struct CGPointAdditionsTests {
         #expect(point.y == 7)
     }
 
+
+    @Test func initBoth() {
+        #expect(CGPoint(both: 5) == [5, 5])
+        #expect(CGPoint(both: 7) == [7, 7])
+    }
+
+
+    @Test func initOnAxis() {
+        let hPoint: CGPoint = .init(on: .horizontal, along: 5, across: 7)
+        #expect(hPoint == [5, 7])
+
+        let vPoint: CGPoint = .init(on: .vertical, along: 5, across: 7)
+        #expect(vPoint == [7, 5])
+    }
+
+
+    @Test func setting() {
+        let point: CGPoint = [5, 7]
+
+        #expect(point.setting() == [5, 7])
+
+        #expect(point.setting(x: 1) == [1, 7])
+        #expect(point.setting(y: 2) == [5, 2])
+        #expect(point.setting(x: 1, y: 2) == [1, 2])
+    }
+
+
     @Test func addingComponents() {
         let point: CGPoint = [5, 7]
 
@@ -28,6 +55,7 @@ struct CGPointAdditionsTests {
         #expect(point.adding(x: 3, y: 4)   == [8, 11])
         #expect(point.adding(x: -8, y: -9) == [-3, -2])
     }
+
 
     @Test func addingPoint() {
         var point: CGPoint = [5, 7]
@@ -40,11 +68,46 @@ struct CGPointAdditionsTests {
         #expect(point == [8, 11])
     }
 
+
     @Test func addingSize() {
         let point: CGPoint = [5, 7]
 
         #expect(point.adding(size: .zero) == [5, 7])
-        #expect(point.adding(size: [6, 8]) == [11, 15])
+        #expect(point.adding(size: [6, 9]) == [11, 16])
+    }
+
+
+    @Test func addingAlong() {
+        let point: CGPoint = [5, 7]
+
+        #expect(point.adding(.zero, along: .horizontal) == [5, 7])
+        #expect(point.adding(.zero, along: .vertical)   == [5, 7])
+
+        #expect(point.adding(6, along: .horizontal) == [11, 7])
+        #expect(point.adding(6, along: .vertical)   == [5,  13])
+
+        #expect(point.adding(6, orthogonal: 9, along: .horizontal) == [11, 16])
+        #expect(point.adding(6, orthogonal: 9, along: .vertical)   == [14,  13])
+    }
+
+
+    @Test func addingTowards() {
+        let point: CGPoint = [5, 7]
+
+        #expect(point.adding(.zero, towards: .top)      == [5, 7])
+        #expect(point.adding(.zero, towards: .leading)  == [5, 7])
+        #expect(point.adding(.zero, towards: .bottom)   == [5, 7])
+        #expect(point.adding(.zero, towards: .trailing) == [5, 7])
+
+        #expect(point.adding(6, towards: .top)      == [5,  1])
+        #expect(point.adding(6, towards: .trailing) == [11, 7])
+        #expect(point.adding(6, towards: .bottom)   == [5,  13])
+        #expect(point.adding(6, towards: .leading)  == [-1, 7])
+
+        #expect(point.adding(6, orthogonal: 9, towards: .top)      == [14, 1])
+        #expect(point.adding(6, orthogonal: 9, towards: .trailing) == [11, 16])
+        #expect(point.adding(6, orthogonal: 9, towards: .bottom)   == [-4, 13])
+        #expect(point.adding(6, orthogonal: 9, towards: .leading)  == [-1, -2])
     }
 
 
@@ -58,6 +121,18 @@ struct CGPointAdditionsTests {
         #expect(point.multiplying(by: .zero) == .zero)
     }
 
+
+    @Test func rounded() {
+        let point: CGPoint = [5.5, 8.5]
+
+        #expect(point.rounded()                         == [6, 9])
+        #expect(point.rounded(.toNearestOrAwayFromZero) == [6, 9])
+        #expect(point.rounded(.toNearestOrEven)         == [6, 8])
+        #expect(point.rounded(.down)                    == [5, 8])
+        #expect(point.rounded(.up)                      == [6, 9])
+    }
+
+
     @Test func hadamardByPoint() {
         let point: CGPoint = [5, 7]
 
@@ -70,6 +145,7 @@ struct CGPointAdditionsTests {
         #expect(point.hadamard(by: [0.5, 2]) == [2.5, 14])
         #expect(point.hadamard(by: [-1, -2]) == [-5, -14])
     }
+
 
     @Test func hadamardBySize() {
         let point: CGPoint = [5, 7]

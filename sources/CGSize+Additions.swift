@@ -8,6 +8,9 @@ public import CoreFoundation
 public import SwiftUI
 
 
+// MARK: - ArrayLiteral
+
+
 extension CGSize: @retroactive ExpressibleByArrayLiteral {
 
     /// Creates a size from a two-element array literal.
@@ -30,6 +33,9 @@ extension CGSize: @retroactive ExpressibleByArrayLiteral {
 }
 
 
+// MARK: - Initializers
+
+
 extension CGSize {
 
     /// Creates a square size with the given length.
@@ -41,6 +47,24 @@ extension CGSize {
     }
 
 
+    /// Creates a size with components along and across a given axis.
+    ///
+    /// For the `horizontal` axis, `along` is set up as the _width_; for the `vertical` axis,
+    /// `along` is set up as the _height_.
+    ///
+    /// - Parameters:
+    ///   - axis: The axis along which the components are interpreted.
+    ///   - along: The component along `axis`.
+    ///   - across: The component across `axis`.
+    @inlinable nonisolated
+    public init(on axis: Axis, along: CGFloat, across: CGFloat) {
+        switch axis {
+        case .horizontal: self.init(width: along,  height: across)
+        case .vertical:   self.init(width: across, height: along)
+        }
+    }
+
+
     /// Creates a square size with the given length.
     ///
     /// - Parameter length: The length for both _width_ and _height_.
@@ -49,6 +73,35 @@ extension CGSize {
     public static func square(of length: CGFloat) -> Self {
         .init(squareOf: length)
     }
+
+}
+
+
+// MARK: - Properties
+
+
+extension CGSize {
+
+    /// The length of the size along the given axis.
+    ///
+    /// - Parameter axis: The axis of the component to return.
+    /// - Returns: _width_ when the `horizontal` axis is provided, and _height_ for the `vertical`
+    ///     axis.
+    @inlinable nonisolated
+    public func length(along axis: Axis) -> CGFloat {
+        switch axis {
+        case .horizontal: width
+        case .vertical:   height
+        }
+    }
+
+}
+
+
+// MARK: - Operations
+
+
+extension CGSize {
 
 
     /// Sets the given components.
@@ -74,7 +127,8 @@ extension CGSize {
 
     /// Sets the component along an axis to the given length.
     ///
-    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical` axis.
+    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical`
+    /// axis.
     ///
     /// - Parameters:
     ///   - length: The length for the component along the given axis.
@@ -109,11 +163,11 @@ extension CGSize {
     }
 
 
-    /// Adds the given size.
+    /// Adds the components of the given size.
     ///
     /// Adds to each component the corresponding component of `other`.
     ///
-    /// - Parameter other: The size to add.
+    /// - Parameter other: A size whose components are added to `self`.
     /// - Returns: `self` with the given size added.
     @inlinable nonisolated
     public func adding(size other: CGSize) -> Self {
@@ -154,6 +208,23 @@ extension CGSize {
     }
 
 
+    /// Maps each component through the given closure.
+    ///
+    /// - Parameter transform: A mapping closure that receives each component and returns its new
+    ///     value.
+    /// - Returns: `self` with both components transformed by the given closure.
+    @inlinable nonisolated
+    public func mappingComponents<E>(
+        _ transform: (CGFloat) throws(E) -> CGFloat
+    )  throws(E) -> Self
+    where E: Error {
+        .init(
+            width: try transform(width),
+            height: try transform(height)
+        )
+    }
+
+
     /// Size that contains both `self` and the given size.
     ///
     /// The returned size uses the largest of each component from both sizes.
@@ -190,12 +261,14 @@ extension CGSize {
     }
 
 
-    /// Rounds both components to an integer using the given rule.
+    /// Rounds both components to an integer value using the specified rounding rule.
     ///
-    /// - Parameter rule: The rounding rule to apply to both components.
-    /// - Returns: `self` with both components rounded to an integer value by the given rule.
+    /// - Parameter rule: The rounding rule to use; defaults to `toNearestOrAwayFromZero`.
+    /// - Returns: `self` with both components rounded to an integer value using `rule`.
     @inlinable nonisolated
-    public func rounded(_ rule: FloatingPointRoundingRule) -> Self {
+    public func rounded(
+        _ rule: FloatingPointRoundingRule = .toNearestOrAwayFromZero
+    ) -> Self {
         .init(
             width:  width .rounded(rule),
             height: height.rounded(rule)
@@ -218,7 +291,8 @@ extension CGSize {
 
     /// Multiplies the component along an axis by the given multiplier.
     ///
-    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical` axis.
+    /// Updates _width_ when the `horizontal` axis is provided, and _height_ for the `vertical`
+    /// axis.
     ///
     /// - Parameters:
     ///   - multiplier: The value to multiply a component by.
@@ -262,7 +336,7 @@ extension CGSize {
 
     /// Scales to fill the given size, while keeping the original aspect ratio.
     ///
-    /// The resulting size will have at least one component match with the given size, while the
+    /// The resulting size will have at least one component match the given size, while the
     /// other will be larger.
     ///
     /// If any of the components has a zero value, the resulting size will retain a zero value for

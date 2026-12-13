@@ -19,12 +19,28 @@ struct CGSizeAdditionsTests {
         #expect(size.height == 7)
     }
 
+
     @Test func squareInitializers() {
         #expect(CGSize(squareOf: .zero) == .zero)
 
         #expect(CGSize(squareOf: 5)  == [5, 5])
         #expect(CGSize.square(of: 5) == [5, 5])
     }
+
+
+    @Test func axisInitializer() {
+        #expect(CGSize(on: .horizontal, along: 5, across: 7) == [5, 7])
+        #expect(CGSize(on: .vertical,   along: 5, across: 7) == [7, 5])
+    }
+
+
+    @Test func lengthAlong() {
+        let size: CGSize = [5, 7]
+
+        #expect(size.length(along: .horizontal) == 5)
+        #expect(size.length(along: .vertical)   == 7)
+    }
+
 
     @Test func setting() {
         let size: CGSize = [5, 7]
@@ -35,6 +51,7 @@ struct CGSizeAdditionsTests {
 
         #expect(size.setting(width: 6, height: 8) == [6, 8])
     }
+
 
     @Test func settingAlong() {
         let size: CGSize = [5, 7]
@@ -82,6 +99,18 @@ struct CGSizeAdditionsTests {
         #expect(size.subtracting(size: [5, 7]) == .zero)
     }
 
+    @Test func mappingComponents() {
+        let size: CGSize = [5, 7]
+
+        #expect(size.mappingComponents { $0 * 2 } == [10, 14])
+
+        #expect(throws: TestingError.anError) {
+            try size.mappingComponents { _ in
+                throw TestingError.anError
+            }
+        }
+    }
+
     @Test func enveloping() {
         let size: CGSize = [5, 7]
 
@@ -122,6 +151,7 @@ struct CGSizeAdditionsTests {
         #expect(size.rounded(.up)                      == [6, 8])
         #expect(size.rounded(.towardZero)              == [5, 7])
         #expect(size.rounded(.toNearestOrAwayFromZero) == [5, 8])
+        #expect(size.rounded()                         == [5, 8])
 
         let negative: CGSize = [-5.4, -7.6]
 
@@ -129,6 +159,7 @@ struct CGSizeAdditionsTests {
         #expect(negative.rounded(.up)                      == [-5, -7])
         #expect(negative.rounded(.towardZero)              == [-5, -7])
         #expect(negative.rounded(.toNearestOrAwayFromZero) == [-5, -8])
+        #expect(negative.rounded()                         == [-5, -8])
     }
 
     @Test func multiplying() {
