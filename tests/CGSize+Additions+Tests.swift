@@ -151,6 +151,7 @@ struct CGSizeAdditionsTests {
         #expect(size.rounded(.up)                      == [6, 8])
         #expect(size.rounded(.towardZero)              == [5, 7])
         #expect(size.rounded(.toNearestOrAwayFromZero) == [5, 8])
+        #expect(size.rounded()                         == [5, 8])
 
         let negative: CGSize = [-5.4, -7.6]
 
@@ -158,6 +159,7 @@ struct CGSizeAdditionsTests {
         #expect(negative.rounded(.up)                      == [-5, -7])
         #expect(negative.rounded(.towardZero)              == [-5, -7])
         #expect(negative.rounded(.toNearestOrAwayFromZero) == [-5, -8])
+        #expect(negative.rounded()                         == [-5, -8])
     }
 
     @Test func multiplying() {
